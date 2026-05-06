@@ -1,246 +1,638 @@
-<!doctype html>
-<html>
-<head>
-<meta charset="utf-8">
-<title>無標題文件</title>
-</head>
-
-<body>
-</body>
-</html>
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>台中旅遊：看風景 放輕鬆</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --cream: #faf6f0;
-            --warm-brown: #8b5e3c;
-            --terracotta: #c97941;
-            --ink: #1e1a16;
-            --mist: #e8e0d5;
-            --safe-top: env(safe-area-inset-top, 0px);
-            --safe-bottom: env(safe-area-inset-bottom, 0px);
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三欄式餐廳菜單卡片</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        html { scroll-behavior: smooth; height: 100%; }
+    :root {
+      --bg:       #f2ede8;
+      --card-bg:  #fffdf9;
+      --ink:      #2b1d0e;
+      --rust:     #b5451b;
+      --rust-lt:  #d4622e;
+      --gold:     #c9973a;
+      --sage:     #5a7a5c;
+      --warm-grey:#8a7968;
+      --border:   #ddd5c8;
+      --shadow:   rgba(43,29,14,.12);
+    }
 
-        body {
-            background-color: var(--cream);
-            color: var(--ink);
-            font-family: 'Noto Serif TC', serif;
-            line-height: 1.6;
-            display: flex;
-            flex-direction: column;
-            min-height: 100%;
-        }
+    html { scroll-behavior: smooth; }
 
-        /* --- Hero Section 優化 --- */
-        .hero {
-            height: 45vh;
-            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.4)), 
-                        url('https://travel.taichung.gov.tw/image/24379/1024x768') center/cover no-repeat;
-            display: flex;
-            flex-direction: column; /* 改為垂直排列 */
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-align: center;
-            position: relative;
-            padding-top: var(--safe-top);
-        }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
 
-        /* 天氣小工具 - 改為頂部精簡橫條 */
-        .weather-container {
-            position: absolute;
-            top: 20px;
-            width: 90%;
-            max-width: 400px;
-            background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border-radius: 50px; /* 膠囊狀 */
-            padding: 5px 15px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            z-index: 10;
-        }
+    /* ────────────────── HEADER ────────────────── */
+    header {
+      background: var(--ink);
+      color: #fff;
+      text-align: center;
+      padding: 32px 20px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0px, rgba(255,255,255,.03) 1px, transparent 1px, transparent 40px),
+        repeating-linear-gradient(0deg,  rgba(255,255,255,.03) 0px, rgba(255,255,255,.03) 1px, transparent 1px, transparent 40px);
+    }
+    header .subtitle {
+      font-size: .78rem;
+      letter-spacing: .35em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    header h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: .1em;
+      position: relative;
+    }
+    header .tagline {
+      margin-top: 8px;
+      font-size: .85rem;
+      color: rgba(255,255,255,.45);
+      letter-spacing: .15em;
+      position: relative;
+    }
 
-        .hero-content {
-            margin-top: 40px; /* 騰出空間給天氣 */
-        }
+    /* ────────────────── NAV ────────────────── */
+    nav {
+      background: var(--rust);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 14px rgba(0,0,0,.25);
+    }
+    nav a {
+      display: inline-block;
+      color: rgba(255,255,255,.88);
+      text-decoration: none;
+      font-size: .86rem;
+      letter-spacing: .08em;
+      padding: 13px 22px;
+      transition: background .2s, color .2s;
+    }
+    nav a:hover {
+      background: var(--rust-lt);
+      color: #fff;
+    }
 
-        .hero-title {
-            font-size: clamp(2.2rem, 8vw, 3.5rem);
-            font-weight: 900;
-            text-shadow: 0 4px 15px rgba(0,0,0,0.4);
-            margin-bottom: 5px;
-        }
+    /* ────────────────── MAIN ────────────────── */
+    main {
+      max-width: 1140px;
+      margin: 52px auto;
+      padding: 0 24px;
+    }
 
-        .hero-link {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-size: 1rem;
-            color: rgba(255, 255, 255, 0.8);
-            text-decoration: none;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-            transition: 0.3s;
-        }
+    /* section title */
+    .section-title {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+    .section-title h2 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.6rem;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .section-title p {
+      font-size: .88rem;
+      color: var(--warm-grey);
+      letter-spacing: .08em;
+    }
+    .section-title .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      margin: 14px 0 0;
+    }
+    .section-title .divider::before,
+    .section-title .divider::after {
+      content: '';
+      flex: 1;
+      max-width: 80px;
+      height: 1px;
+      background: var(--gold);
+      opacity: .5;
+    }
+    .section-title .divider span {
+      font-size: .7rem;
+      color: var(--gold);
+      letter-spacing: .2em;
+    }
 
-        /* Navigation */
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(250, 246, 240, 0.95);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            display: flex;
-            justify-content: flex-start;
-            overflow-x: auto;
-            white-space: nowrap;
-            gap: 30px;
-            padding: 18px 25px;
-            border-bottom: 1px solid var(--mist);
-            scrollbar-width: none;
-        }
-        nav::-webkit-scrollbar { display: none; }
+    /* ────────────────── MENU GRID ────────────────── */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-bottom: 64px;
+    }
 
-        .nav-link {
-            text-decoration: none;
-            color: var(--warm-brown);
-            font-weight: 700;
-            font-size: 1.05rem;
-            position: relative;
-            transition: 0.3s;
-            flex-shrink: 0;
-        }
+    /* ── CARD ── */
+    .card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px var(--shadow);
+      transition: transform .3s ease, box-shadow .3s ease;
+      display: flex;
+      flex-direction: column;
+      animation: fadeUp .5s ease both;
+    }
+    .card:nth-child(1) { animation-delay: .05s; }
+    .card:nth-child(2) { animation-delay: .15s; }
+    .card:nth-child(3) { animation-delay: .25s; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(43,29,14,.18);
+    }
 
-        .nav-link.active { color: var(--terracotta); }
-        .nav-link.active::after {
-            content: '';
-            position: absolute;
-            bottom: -8px; left: 0; width: 100%; height: 3px;
-            background: var(--terracotta); border-radius: 2px;
-        }
+    /* card image area — SVG illustration */
+    .card-img {
+      width: 100%;
+      height: 190px;
+      display: block;
+      overflow: hidden;
+    }
+    .card-img svg {
+      width: 100%;
+      height: 100%;
+    }
 
-        main { flex: 1; padding: 40px 20px; max-width: 1000px; margin: 0 auto; width: 100%; }
-        .section { display: none; animation: fadeIn 0.6s ease forwards; }
-        .section.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+    /* badge */
+    .card-body {
+      padding: 20px 22px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-badge {
+      display: inline-block;
+      background: var(--rust);
+      color: #fff;
+      font-size: .68rem;
+      letter-spacing: .12em;
+      padding: 3px 10px;
+      border-radius: 20px;
+      align-self: flex-start;
+    }
+    .card-name {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .card-desc {
+      font-size: .85rem;
+      line-height: 1.75;
+      color: var(--warm-grey);
+      flex: 1;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+    .card-price {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--rust);
+    }
+    .card-price span {
+      font-size: .75rem;
+      font-weight: 400;
+      color: var(--warm-grey);
+      margin-right: 2px;
+    }
+    .btn-order {
+      padding: 8px 18px;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: .8rem;
+      letter-spacing: .06em;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .btn-order:hover {
+      background: var(--rust);
+      transform: scale(1.05);
+    }
 
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    /* ────────────────── CONTACT ────────────────── */
+    #contact {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 16px;
+      padding: 48px 40px;
+      text-align: center;
+      margin-bottom: 0;
+    }
+    #contact h2 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.4rem;
+      margin-bottom: 28px;
+      letter-spacing: .1em;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+    .contact-item {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 10px;
+      padding: 22px 16px;
+    }
+    .contact-item .icon { font-size: 1.5rem; margin-bottom: 8px; }
+    .contact-item h4 {
+      font-size: .78rem;
+      letter-spacing: .14em;
+      color: var(--gold);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .contact-item p,
+    .contact-item a {
+      font-size: .86rem;
+      color: rgba(255,255,255,.72);
+      text-decoration: none;
+      line-height: 1.65;
+    }
+    .contact-item a:hover { color: #fff; }
 
-        .item-card {
-            background: white; border-radius: 24px; overflow: hidden;
-            box-shadow: 0 12px 35px rgba(0,0,0,0.06); display: flex; flex-direction: column;
-            border: 1px solid rgba(0,0,0,0.03); transition: transform 0.3s ease;
-        }
-        .item-card:hover { transform: translateY(-5px); }
-        .card-img { width: 100%; height: 240px; object-fit: cover; }
-        .card-body { padding: 25px; }
-        .card-body h3 { font-size: 1.5rem; margin-bottom: 8px; color: var(--warm-brown); font-weight: 900; }
-        
-        .location-link {
-            font-size: 0.9rem; color: var(--terracotta); margin-bottom: 12px;
-            display: flex; align-items: center; font-weight: 700; text-decoration: none;
-        }
-        .location-link::before { content: '📍'; margin-right: 5px; }
-        .card-body p { font-size: 1rem; color: #555; text-align: justify; line-height: 1.8; }
+    .btn-back {
+      display: inline-block;
+      padding: 11px 30px;
+      border: 1.5px solid rgba(255,255,255,.35);
+      color: rgba(255,255,255,.85);
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: .85rem;
+      letter-spacing: .08em;
+      cursor: pointer;
+      background: transparent;
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: background .25s, border-color .25s, color .25s;
+    }
+    .btn-back:hover {
+      background: rgba(255,255,255,.12);
+      border-color: #fff;
+      color: #fff;
+    }
 
-        footer { text-align: center; padding: 50px 20px; font-size: 0.85rem; color: #aaa; background: #fff; border-top: 1px solid var(--mist); }
+    /* ────────────────── FOOTER ────────────────── */
+    footer {
+      background: #1a1008;
+      color: rgba(255,255,255,.38);
+      text-align: center;
+      padding: 22px 20px;
+      font-size: .76rem;
+      letter-spacing: .1em;
+    }
+    footer a { color: rgba(255,255,255,.52); text-decoration: none; }
+    footer a:hover { color: #fff; }
 
-        @media (max-width: 480px) {
-            .hero { height: 40vh; }
-            nav { justify-content: center; gap: 20px; }
-        }
-    </style>
+    /* ────────────────── RESPONSIVE ────────────────── */
+    @media (max-width: 860px) {
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      nav a { padding: 11px 14px; font-size: .8rem; }
+      #contact { padding: 30px 18px; }
+      .card-img { height: 160px; }
+    }
+  </style>
 </head>
 <body>
 
-    <section class="hero">
-        <div class="weather-container">
-            <a class="weatherwidget-io" href="https://forecast7.com/zh-tw/24d15120d67/taichung-city/" data-label_1="台中天氣" data-label_2="即時氣況" data-font="Noto Serif TC" data-icons="Climacons Animated" data-mode="Current" data-theme="pure" >台中今日天氣</a>
-            <script>
-            !function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src='https://weatherwidget.io/js/widget.min.js';fjs.parentNode.insertBefore(js,fjs);}}(document,'script','weatherwidget-io-js');
-            </script>
-        </div>
+  <a id="top"></a>
 
-        <div class="hero-content">
-            <h1 class="hero-title">台中旅遊誌</h1>
-            <a href="https://www.taichung.gov.tw/" target="_blank" class="hero-link">Taichung City Government</a>
+  <!-- 網站標題 -->
+  <header>
+    <p class="subtitle">Fine Dining · Taiwan</p>
+    <h1>三欄式餐廳菜單卡片</h1>
+    <p class="tagline">精選料理 · 品味生活</p>
+  </header>
+
+  <!-- 導覽列 -->
+  <nav>
+    <a href="#menu">菜單介紹</a>
+    <a href="#contact">聯絡資訊</a>
+    <a href="#contact">交通資訊</a>
+    <a href="#contact">聯絡我</a>
+  </nav>
+
+  <!-- 主要內容 -->
+  <main>
+    <div class="section-title">
+      <h2>本日精選菜色</h2>
+      <p>主廚嚴選食材，每道料理皆以心意呈現</p>
+      <div class="divider"><span>✦ MENU ✦</span></div>
+    </div>
+
+    <!-- 三欄菜單卡片 -->
+    <div id="menu" class="menu-grid">
+
+      <!-- 卡片 1：清蒸石斑魚 -->
+      <div class="card">
+        <div class="card-img">
+          <svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1a3a4a"/>
+                <stop offset="100%" stop-color="#0d1f2d"/>
+              </linearGradient>
+              <radialGradient id="plate1" cx="50%" cy="60%" r="45%">
+                <stop offset="0%" stop-color="#f0ece4"/>
+                <stop offset="100%" stop-color="#ddd5c5"/>
+              </radialGradient>
+            </defs>
+            <rect width="360" height="190" fill="url(#bg1)"/>
+            <!-- 木桌紋理 -->
+            <rect width="360" height="190" fill="none" stroke="rgba(255,255,255,.03)" stroke-width="30"/>
+            <line x1="0" y1="60" x2="360" y2="65" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+            <line x1="0" y1="100" x2="360" y2="105" stroke="rgba(255,255,255,.03)" stroke-width="1"/>
+            <!-- 圓盤 -->
+            <ellipse cx="180" cy="115" rx="130" ry="62" fill="url(#plate1)" opacity=".95"/>
+            <ellipse cx="180" cy="115" rx="118" ry="55" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="1.5"/>
+            <!-- 魚身 -->
+            <ellipse cx="175" cy="112" rx="85" ry="28" fill="#c8a882" transform="rotate(-5,175,112)"/>
+            <!-- 魚頭 -->
+            <ellipse cx="240" cy="105" rx="28" ry="22" fill="#b8967a" transform="rotate(-10,240,105)"/>
+            <!-- 魚眼 -->
+            <circle cx="250" cy="100" r="5" fill="#2b1d0e"/>
+            <circle cx="252" cy="98" r="2" fill="white" opacity=".6"/>
+            <!-- 魚鰭 -->
+            <path d="M 200,90 Q 220,70 240,88" stroke="#9a7a5c" stroke-width="3" fill="none"/>
+            <path d="M 160,135 Q 175,150 190,135" stroke="#9a7a5c" stroke-width="2" fill="none"/>
+            <!-- 魚尾 -->
+            <path d="M 95,108 Q 75,90 70,115 Q 75,138 95,120 Z" fill="#b8967a"/>
+            <!-- 蔥絲 -->
+            <line x1="130" y1="95" x2="220" y2="88" stroke="#7ab87a" stroke-width="2.5" opacity=".9"/>
+            <line x1="125" y1="100" x2="215" y2="95" stroke="#8ac88a" stroke-width="1.5" opacity=".8"/>
+            <line x1="135" y1="92" x2="225" y2="84" stroke="#6aa86a" stroke-width="1.5" opacity=".7"/>
+            <!-- 薑絲 -->
+            <line x1="150" y1="118" x2="210" y2="112" stroke="#e8c87a" stroke-width="2" opacity=".8"/>
+            <!-- 醬汁蒸氣 -->
+            <path d="M 155,80 Q 160,65 155,55" stroke="rgba(255,255,255,.25)" stroke-width="2" fill="none"/>
+            <path d="M 175,75 Q 180,58 175,47" stroke="rgba(255,255,255,.2)" stroke-width="2" fill="none"/>
+            <path d="M 195,78 Q 200,63 195,52" stroke="rgba(255,255,255,.25)" stroke-width="2" fill="none"/>
+            <!-- 辣椒紅 -->
+            <ellipse cx="190" cy="96" rx="10" ry="4" fill="#e74c3c" opacity=".85" transform="rotate(-15,190,96)"/>
+            <ellipse cx="165" cy="102" rx="8" ry="3" fill="#e74c3c" opacity=".7" transform="rotate(10,165,102)"/>
+            <!-- 標籤 -->
+            <rect x="10" y="10" width="70" height="22" rx="11" fill="rgba(181,69,27,.85)"/>
+            <text x="45" y="25" text-anchor="middle" font-family="sans-serif" font-size="10" fill="white" letter-spacing="1">主廚推薦</text>
+          </svg>
         </div>
+        <div class="card-body">
+          <span class="card-badge">海鮮 · Seafood</span>
+          <h3 class="card-name">清蒸石斑魚</h3>
+          <p class="card-desc">
+            嚴選當日現撈石斑，以傳統清蒸手法保留魚肉原味，
+            佐以蔥絲、薑絲與特調醬汁，鮮嫩細緻，鮮甜無比。
+          </p>
+          <div class="card-footer">
+            <div class="card-price"><span>NT$</span>680</div>
+            <button class="btn-order">立即點餐</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 卡片 2：紅燒獅子頭 -->
+      <div class="card">
+        <div class="card-img">
+          <svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3a1a0a"/>
+                <stop offset="100%" stop-color="#1f0d05"/>
+              </linearGradient>
+              <radialGradient id="bowl2" cx="50%" cy="55%" r="48%">
+                <stop offset="0%" stop-color="#e8ddd0"/>
+                <stop offset="100%" stop-color="#c8bdb0"/>
+              </radialGradient>
+            </defs>
+            <rect width="360" height="190" fill="url(#bg2)"/>
+            <!-- 碗 -->
+            <ellipse cx="180" cy="130" rx="125" ry="52" fill="url(#bowl2)"/>
+            <ellipse cx="180" cy="130" rx="112" ry="44" fill="#b5451b" opacity=".18"/>
+            <path d="M 55,130 Q 55,175 180,178 Q 305,175 305,130" fill="#c8bdb0" opacity=".6"/>
+            <!-- 醬汁湯底 -->
+            <ellipse cx="180" cy="124" rx="105" ry="38" fill="#8b2500" opacity=".75"/>
+            <!-- 獅子頭肉球 -->
+            <circle cx="160" cy="108" r="38" fill="#7a3018"/>
+            <circle cx="160" cy="108" r="35" fill="#9b4020"/>
+            <!-- 表面紋理 -->
+            <circle cx="155" cy="100" r="5" fill="rgba(0,0,0,.15)"/>
+            <circle cx="170" cy="95" r="4" fill="rgba(0,0,0,.12)"/>
+            <circle cx="148" cy="112" r="4" fill="rgba(0,0,0,.1)"/>
+            <circle cx="172" cy="115" r="5" fill="rgba(0,0,0,.13)"/>
+            <!-- 光澤 -->
+            <ellipse cx="148" cy="95" rx="12" ry="7" fill="rgba(255,255,255,.12)" transform="rotate(-20,148,95)"/>
+            <!-- 白菜 -->
+            <path d="M 210,105 Q 245,95 250,118 Q 245,138 215,132 Z" fill="#c8e8a0" opacity=".9"/>
+            <path d="M 215,108 Q 242,100 246,120 Q 242,135 218,130 Z" fill="#a8d878" opacity=".7"/>
+            <!-- 枸杞點綴 -->
+            <ellipse cx="195" cy="100" rx="5" ry="4" fill="#e74c3c" opacity=".9"/>
+            <ellipse cx="220" cy="115" rx="5" ry="4" fill="#e74c3c" opacity=".85"/>
+            <ellipse cx="135" cy="98" rx="4" ry="3" fill="#e74c3c" opacity=".8"/>
+            <!-- 蔥花 -->
+            <circle cx="170" cy="78" r="3" fill="#5a9a5a"/>
+            <circle cx="180" cy="76" r="2" fill="#6aaa6a"/>
+            <circle cx="190" cy="79" r="3" fill="#5a9a5a"/>
+            <circle cx="155" cy="80" r="2" fill="#7aba7a"/>
+            <!-- 熱氣 -->
+            <path d="M 150,65 Q 155,50 150,40" stroke="rgba(255,255,255,.2)" stroke-width="2" fill="none"/>
+            <path d="M 168,60 Q 173,44 168,33" stroke="rgba(255,255,255,.18)" stroke-width="2" fill="none"/>
+            <path d="M 185,63 Q 190,48 185,37" stroke="rgba(255,255,255,.2)" stroke-width="2" fill="none"/>
+            <!-- 碗緣裝飾 -->
+            <ellipse cx="180" cy="130" rx="125" ry="52" fill="none" stroke="#a09080" stroke-width="2.5" opacity=".4"/>
+            <!-- 角落標籤 -->
+            <rect x="10" y="10" width="62" height="22" rx="11" fill="rgba(90,122,92,.85)"/>
+            <text x="41" y="25" text-anchor="middle" font-family="sans-serif" font-size="10" fill="white" letter-spacing="1">招牌菜</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-badge">熱菜 · Hot Dish</span>
+          <h3 class="card-name">紅燒獅子頭</h3>
+          <p class="card-desc">
+            手工捏製豬肉丸，以老滷慢燉四小時，外層酥香內嫩，
+            搭配嫩白菜與枸杞，色澤紅亮、入口即化，回味無窮。
+          </p>
+          <div class="card-footer">
+            <div class="card-price"><span>NT$</span>41300</div>
+            <button class="btn-order">立即點餐</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 卡片 3：芋泥鮮奶酪 -->
+      <div class="card">
+        <div class="card-img">
+          <svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2a1a3a"/>
+                <stop offset="100%" stop-color="#180d28"/>
+              </linearGradient>
+              <radialGradient id="panna" cx="50%" cy="45%" r="50%">
+                <stop offset="0%" stop-color="#f5f0fa"/>
+                <stop offset="100%" stop-color="#e8dff5"/>
+              </radialGradient>
+            </defs>
+            <rect width="360" height="190" fill="url(#bg3)"/>
+            <!-- 金色散點 -->
+            <circle cx="40" cy="30" r="1.5" fill="#c9973a" opacity=".4"/>
+            <circle cx="320" cy="25" r="1" fill="#c9973a" opacity=".3"/>
+            <circle cx="300" cy="160" r="1.5" fill="#c9973a" opacity=".4"/>
+            <!-- 玻璃杯 -->
+            <path d="M 130,40 L 118,155 Q 118,168 180,170 Q 242,168 242,155 L 230,40 Z" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+            <!-- 奶酪層 -->
+            <path d="M 132,135 L 122,155 Q 122,166 180,168 Q 238,166 238,155 L 228,135 Z" fill="url(#panna)"/>
+            <!-- 芋泥層 -->
+            <path d="M 133,80 L 132,135 L 228,135 L 227,80 Z" fill="#9b7ab8" opacity=".9"/>
+            <path d="M 133,80 Q 156,90 180,87 Q 204,84 227,80 L 226,82 Q 202,86 180,89 Q 158,92 134,82 Z" fill="#b898d0" opacity=".6"/>
+            <!-- 頂層芋泥醬 -->
+            <ellipse cx="180" cy="80" rx="48" ry="12" fill="#7a5a98" opacity=".85"/>
+            <ellipse cx="180" cy="78" rx="38" ry="7" fill="#9a7ab8" opacity=".7"/>
+            <!-- 鮮奶油花 -->
+            <path d="M 165,65 Q 172,48 180,55 Q 188,48 195,65" stroke="white" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/>
+            <circle cx="180" cy="62" r="7" fill="white" opacity=".95"/>
+            <!-- 珍珠圓 -->
+            <circle cx="160" cy="72" r="5" fill="#4a2a6a" opacity=".9"/>
+            <circle cx="200" cy="72" r="5" fill="#4a2a6a" opacity=".9"/>
+            <circle cx="174" cy="75" r="4" fill="#5a3a7a" opacity=".8"/>
+            <circle cx="188" cy="75" r="4" fill="#5a3a7a" opacity=".8"/>
+            <!-- 薄荷葉 -->
+            <path d="M 193,55 Q 210,45 215,55 Q 210,60 193,55 Z" fill="#5a9a5a" opacity=".9"/>
+            <line x1="193" y1="55" x2="215" y2="55" stroke="#4a8a4a" stroke-width="1" opacity=".6"/>
+            <!-- 金箔裝飾 -->
+            <ellipse cx="170" cy="60" rx="6" ry="3" fill="#c9973a" opacity=".6" transform="rotate(-20,170,60)"/>
+            <!-- 熱氣 -->
+            <path d="M 168,35 Q 173,22 168,13" stroke="rgba(255,255,255,.15)" stroke-width="1.5" fill="none"/>
+            <path d="M 180,32 Q 185,18 180,8" stroke="rgba(255,255,255,.12)" stroke-width="1.5" fill="none"/>
+            <!-- 標籤 -->
+            <rect x="10" y="10" width="62" height="22" rx="11" fill="rgba(155,122,184,.85)"/>
+            <text x="41" y="25" text-anchor="middle" font-family="sans-serif" font-size="10" fill="white" letter-spacing="1">甜點</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-badge">甜點 · Dessert</span>
+          <h3 class="card-name">芋泥鮮奶酪</h3>
+          <p class="card-desc">
+            選用大甲芋頭製成細滑芋泥，搭配香濃鮮奶酪，
+            上層綴以手工鮮奶油花與紫芋珍珠，層次豐富，甜而不膩。
+          </p>
+          <div class="card-footer">
+            <div class="card-price"><span>NT$</span>280</div>
+            <button class="btn-order">立即點餐</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.menu-grid -->
+
+    <!-- 聯絡 / 交通 -->
+    <section id="contact">
+      <h2>聯絡 ／ 交通資訊</h2>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="icon">📍</div>
+          <h4>聯絡資訊</h4>
+          <p>台中市西區民生路一段<br>週二至週日 11:30–21:00</p>
+        </div>
+        <div class="contact-item">
+          <div class="icon">🚌</div>
+          <h4>交通資訊</h4>
+          <p>台中火車站轉乘 BRT<br>或搭乘台灣高鐵至台中站</p>
+        </div>
+        <div class="contact-item">
+          <div class="icon">📞</div>
+          <h4>聯絡我</h4>
+          <p>04-2234-5678<br><a href="mailto:info@restaurant.tw">info@restaurant.tw</a></p>
+        </div>
+      </div>
+      <a href="#top" class="btn-back" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 返回頂端</a>
     </section>
 
-    <nav id="navbar">
-        <a href="javascript:void(0)" class="nav-link active" onclick="switchTab('food', this)">在地美食</a>
-        <a href="javascript:void(0)" class="nav-link" onclick="switchTab('landmarks', this)">地標建築</a>
-        <a href="javascript:void(0)" class="nav-link" onclick="switchTab('culture', this)">文化藝文</a>
-        <a href="javascript:void(0)" class="nav-link" onclick="switchTab('nature', this)">自然休閒</a>
-    </nav>
+  </main>
 
-    <main>
-        <section id="food" class="section active">
-            <div class="item-card">
-                <img src="https://png.pngtree.com/png-clipart/20221116/ourmid/pngtree-taiwanese-suncake-png-image_6458228.png" class="card-img" alt="太陽餅">
-                <div class="card-body">
-                    <h3>太陽餅</h3>
-                    <a href="https://www.google.com/maps/search/%E5%8F%B0%E4%B8%AD%E5%A4%AA%E9%99%BD%E9%A4%85" target="_blank" class="location-link">台中市各區名產</a>
-                    <p>台中最優雅的伴手禮。純手工揉製的千層酥皮，層次分明，包裹著金黃色澤、甜而不膩的麥芽內餡。</p>
-                </div>
-            </div>
-        </section>
+  <!-- 頁尾 -->
+  <footer>
+    <p>整體版面水平置中顯示 ／ <a href="mailto:info@restaurant.tw">info@restaurant.tw</a> ／ ©2026 三欄式餐廳菜單卡片 All Rights Reserved.</p>
+  </footer>
 
-        <section id="landmarks" class="section">
-            <div class="item-card">
-                <img src="https://travel.taichung.gov.tw/image/24379/1024x768" class="card-img" alt="歌劇院">
-                <div class="card-body">
-                    <h3>台中國家歌劇院</h3>
-                    <a href="https://goo.gl/maps/Z6Z7U8zQ5W9z" target="_blank" class="location-link">西屯區惠來路二段101號</a>
-                    <p>世界建築奇蹟。由伊東豊雄設計，獨特的無樑柱曲牆結構與美聲涵洞，是台中最知名的藝術地標。</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="culture" class="section">
-            <div class="item-card">
-                <img src="https://travel.taichung.gov.tw/image/60812/1024x768" class="card-img" alt="刑務所演武場">
-                <div class="card-body">
-                    <h3>台中刑務所演武場</h3>
-                    <a href="https://goo.gl/maps/3J8XqZ7Y9zN2" target="_blank" class="location-link">西區林森路33號</a>
-                    <p>保存完整的日式武德殿建築。這裡推廣「六藝」文化，漫步在百年大樹與木造迴廊間。</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="nature" class="section">
-            <div class="item-card">
-                <img src="https://taichung.travel/content/images/articles/55248/1024x768_articles-image-kp4wdqyakuuff1wnlfmwnw.jpg" class="card-img" alt="台中公園">
-                <div class="card-body">
-                    <h3>台中公園 (湖心亭)</h3>
-                    <a href="https://goo.gl/maps/5D9Z8X7Y9zN2" target="_blank" class="location-link">北區公園路37-1號</a>
-                    <p>台中市的象徵。建於日治時期的湖心亭，是城市中鬧中取靜的經典景點。</p>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <p>© 2026 台中旅遊誌 · 看風景 放輕鬆</p>
-    </footer>
-
-    <script>
-        function switchTab(id, el) {
-            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-            const target = document.getElementById(id);
-            if(target) target.classList.add('active');
-            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-            el.classList.add('active');
-            const navPos = document.getElementById('navbar').offsetTop;
-            window.scrollTo({ top: navPos - 10, behavior: 'smooth' });
+  <script>
+    // ── 導覽列平滑捲動 ──
+    document.querySelectorAll('nav a').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        var href = this.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          var target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
         }
-    </script>
+      });
+    });
+
+    // ── 立即點餐按鈕 ──
+    document.querySelectorAll('.btn-order').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var card = this.closest('.card');
+        var name = card.querySelector('.card-name').textContent;
+        var price = card.querySelector('.card-price').textContent.trim();
+        alert('已將「' + name + '」（' + price + '）加入訂單！\n感謝您的點餐，請稍後服務人員為您服務。');
+      });
+    });
+
+    // ── 返回頂端 ──
+    var btnBack = document.querySelector('.btn-back');
+    if (btnBack) {
+      btnBack.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  </script>
+
 </body>
 </html>
